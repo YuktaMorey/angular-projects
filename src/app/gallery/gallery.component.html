@@ -1,0 +1,13 @@
+<!-- REACTIVE FORMS -->
+<!-- <form [formGroup]="form" (ngSubmit)="info()">
+    <input type="email" formControlName="email" />
+    <button type="submit" [disabled]="form.invalid">Submit</button>
+ </form> -->
+
+
+ <form [formGroup]="addform" (ngSubmit)="add(this.addform.value.num1,this.addform.value.num2)">
+    <input type="number" formControlName="num1" placeholder="num1"/>
+    <input type="number" formControlName="num2" placeholder="num2"/>
+    <button type="submit" [disabled]="addform.invalid">add</button>
+ </form>
+ <h1>{{res}}</h1>

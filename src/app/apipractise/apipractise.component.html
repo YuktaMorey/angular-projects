@@ -1,0 +1,13 @@
+<p>apipractise works!</p>
+<button (click)="getUserDetails()">Get Users</button>
+<button (click)="createUser()">Add User</button>
+<button (click)="updateUser(8441864)">Update User</button>
+<button (click)="deleteUser(8441770)">Delete User</button>
+<button (click)="getSpecificUser(8441770)">Get Specific User</button>
+
+<pre>{{responseData| json}}</pre>
+<ul>
+    <li *ngFor="let item of responseData">
+        {{item.name}}
+    </li>
+</ul>

@@ -1,0 +1,39 @@
+<!-- DIRECTIVES IN ANGULAR -->
+
+<!-- STRUCTURAL DIRECTIVES -->
+<p *ngIf="show">services works!</p>
+<p *ngIf="!show">services are hidden!</p>
+
+
+<ul>
+    <li *ngFor="let fruit of fruits; let i = index">
+        {{i+1}}- {{fruit}}
+    </li>
+</ul>
+
+
+<button (click)="changeRole('admin')">Admin</button>
+<button (click)="changeRole('user')">User</button>
+<button (click)="changeRole('no role')">No Role</button>
+<div [ngSwitch]="role">
+    <p *ngSwitchCase="'admin'">You are an admin.</p>
+    <p *ngSwitchCase="'user'">You are a user.</p>
+    <p *ngSwitchDefault>You have no role.</p>
+</div>
+
+
+<!-- ATTRIBUTE DIRECTIVES -->
+<p [ngClass]="{active: isActive, error: hasError}">
+    Hello, this is a paragraph with dynamic classes.
+</p>
+
+
+
+<p [ngStyle]="{color:hasError ?'red':'green'}">
+    Yukta Morey
+</p>
+
+
+<button [disabled]="hasError" [hidden]="hasError">
+  Pradip Morey  
+</button>

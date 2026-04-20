@@ -1,0 +1,112 @@
+ <!-- <h1>TEMPLATE DRIVEN FORM</h1>
+ <input type="number" placeholder="Enter Value of num1 " [(ngModel)]="num1"/>
+ <input type="number" placeholder="Enter Value of num2" [(ngModel)]="num2"/>
+ <button type="submit" (click)="add()">Add</button>
+ <button type="submit" (click)="sub()">Sub</button>
+ <button type="submit" (click)="mul()">Mul</button>
+ <button type="submit" (click)="div()">Div</button>
+ <h1>Result: {{ result }}</h1> -->
+
+
+<!-- <form #myForm="ngForm">
+    <input name="email" [(ngModel)]="email" required email/>
+    <button [disabled]="myForm.invalid" >Submit</button>
+    {{email}}
+</form> -->
+
+
+<!-- <h1>Student Enrollment Form</h1>
+<form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)">
+<input type="text" name="Name" placeholder="Enter name" [(ngModel)]="student.name"/>
+<br>
+<label>Male</label>
+<input name="gender" type="radio" value="Male" [(ngModel)] =student.gender/>
+<label>Female</label>
+<input name="gender" type="radio" value="Female" [(ngModel)] =student.gender/>
+<br>
+<label>IsActive</label>
+<input type="checkbox" name="IsActive" [(ngModel)]="student.isActive" />
+<br>
+<select [(ngModel)]="student.course" name="Course" >
+    <option>Select Course</option>
+   <option>Software Developer</option>
+   <option>Web Developer</option>
+   <option>Front End Developer</option>
+   <option>Backend Developer</option>
+</select>
+<br>
+<select [(ngModel)]="student.skills" name="Skills" multiple >
+    <option>Select Course</option>
+   <option>Java</option>
+   <option>C sharp</option>
+   <option>.Net</option>
+   <option>C</option>
+   <option>Sql</option>
+   <option>db</option> 
+   <option>Python</option>
+   <option>Ts</option>
+</select>
+<br>
+<button type="submit">
+    Register
+</button>
+</form>
+<br>
+<br>
+{{results}} -->
+
+<form #empForm="ngForm" (ngSubmit)="onEmpSubmit(empForm)">
+    <input type="text" placeholder="Enter full name" name="fullname" [(ngModel)]="employee.fullname" required/>
+    <br>
+    <input type="email" placeholder="Enter Email" name="email" [(ngModel)]="employee.email" required email/>
+    <br>
+    <input type="text" placeholder="Enter Mobile Number"
+     name="mobile" [(ngModel)]="employee.mobile"  #mobile="ngModel" required pattern="^[0-9]{10}$"/>
+    <div *ngIf="mobile.invalid && mobile.touched">
+    <span *ngIf="mobile.errors?.['required']">Mobile is required</span>
+    <span *ngIf="mobile.errors?.['pattern']">Enter valid 10-digit mobile number</span>
+</div>
+    <br>
+    <input type="password" placeholder="Enter Password" name="pass" [(ngModel)]="employee.pass"/>
+    <br>
+    <input type="password" placeholder="Confirm Password" name="confpass" [(ngModel)]="employee.confpass"/>
+    <div *ngIf="employee.pass!=employee.confpass">
+        Password Do not MAtch
+    </div>
+    <br>
+    <input type="date" placeholder="Date" name="date" [(ngModel)]="employee.dob"/>
+    <br>
+    <select name="technology" [(ngModel)]="employee.technology" >
+        <option>DEVOPS</option>
+        <option>MERN</option>
+        <option>Python</option>
+        <option>Java</option>
+        <option>.Net</option>
+        <option>Flutter</option>
+        <option>Data Science</option>
+    </select>
+    <br>
+    <select name="exp" [(ngModel)]="employee.experience">
+        <option>Less than 1 year</option>
+        <option>1-2</option>
+        <option>2-3</option>
+        <option>3-4</option>
+        <option>4-5</option>
+        <option>More that 5 years</option>
+    </select>
+    <br>
+    <input type="file" (change)="onFileSelected($event)">
+    <br>
+    <button type="submit" [disabled]="empForm.invalid">Register</button>
+</form>
+<br>
+<br>
+<p>==========================</p>
+{{empInfo}}
+
+
+
+
+
+
+
